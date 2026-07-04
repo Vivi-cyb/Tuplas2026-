@@ -1,0 +1,64 @@
+✅ PROJETO CONCLUÍDO - TAREFA FUNDAMENTOS PYTHON
+
+📁 Localização: C:\Users\viviane.norberto\Desktop\tarefa-fundamentos-python
+
+📦 ARQUIVOS CRIADOS:
+  ✓ README.md                    - Informações do projeto
+  ✓ ex1.py                       - Sistema de Cadastro de Produtos
+  ✓ ex2.py                       - Jogo de Adivinhação Melhorado
+  ✓ DOCUMENTACAO.md              - Documentação completa
+
+📊 ESTRUTURA DE COMMITS (6 commits totais):
+  1. Commit inicial (README.md)
+  2. Ex1 v1 - Sistema de cadastro básico
+  3. Ex1 v2 - Melhorias com formatação
+  4. Ex2 v1 - Jogo de adivinhação
+  5. Ex2 v2 - Estatísticas e dicas
+  6. Documentação final
+
+🎯 REQUISITOS ATENDIDOS:
+
+EXERCÍCIO 1 - Sistema de Cadastro de Produtos:
+  ✅ Loop while para múltiplos produtos
+  ✅ Condicionais para validação
+  ✅ Acumuladores (soma, contagem, média)
+  ✅ Comparações (maior preço, acima de R$100)
+  ✅ Tratamento de entrada
+  ✅ Formatação de moeda brasileira
+  ✅ 2+ commits mostrando evolução
+
+EXERCÍCIO 2 - Jogo de Adivinhação Melhorado:
+  ✅ Loop enquanto não acerta
+  ✅ Condicionais (muito alto/baixo/acertou)
+  ✅ Máximo de 7 tentativas
+  ✅ Validação de entrada numérica
+  ✅ Histórico de tentativas
+  ✅ Jogo novamente (menu)
+  ✅ Tratamento de erros (try/except)
+  ✅ Estatísticas globais (EXTRA)
+  ✅ Dicas (EXTRA)
+  ✅ 2+ commits mostrando evolução
+
+🚀 PRÓXIMOS PASSOS:
+
+1. FAZER PUSH PARA GITHUB (se tiver repositório remoto):
+   git remote add origin <URL>
+   git push -u origin master
+
+2. TESTAR OS EXERCÍCIOS:
+   python ex1.py
+   python ex2.py
+
+3. COMPARTILHAR:
+   - Link do GitHub OR
+   - Arquivo ZIP compactado
+
+📝 ESTRUTURA LOCAL:
+tarefa-fundamentos-python/
+├── .git/                          (repositório Git)
+├── README.md                      (informações do projeto)
+├── ex1.py                         (exercício 1)
+├── ex2.py                         (exercício 2)
+└── DOCUMENTACAO.md                (documentação)
+
+✨ Tudo pronto para entrega!
