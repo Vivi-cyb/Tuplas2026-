@@ -1,10 +1,21 @@
 # Exercício 2: Jogo de Adivinhação Melhorado
 # Nível 2 - Loop + Condicional + Lógica + Validação
+# Versão 2: Estatísticas globais e dicas
 
 import random
 
+# Variáveis globais para estatísticas
+estatisticas = {
+    "jogos_totais": 0,
+    "jogos_ganhos": 0,
+    "tentativas_totais": 0,
+    "melhor_resultado": float('inf')
+}
+
 def jogar():
     """Função principal do jogo"""
+    global estatisticas
+    
     numero_secreto = random.randint(1, 100)
     tentativas = 0
     max_tentativas = 7
@@ -14,7 +25,8 @@ def jogar():
     print(" " * 15 + "🎮 JOGO DE ADIVINHAÇÃO 🎮")
     print("=" * 60)
     print(f"\nPense em um número entre 1 e 100!")
-    print(f"Você tem {max_tentativas} tentativas para acertar.\n")
+    print(f"Você tem {max_tentativas} tentativas para acertar.")
+    print(f"💡 Dica: Comece pelo meio (50)!\n")
     
     while tentativas < max_tentativas:
         try:
@@ -49,6 +61,12 @@ def jogar():
                 pontos = max(0, (max_tentativas - tentativas + 1) * 10)
                 print(f"⭐ Pontuação: {pontos} pontos")
                 
+                # Atualizar estatísticas
+                estatisticas["jogos_totais"] += 1
+                estatisticas["jogos_ganhos"] += 1
+                estatisticas["tentativas_totais"] += tentativas
+                estatisticas["melhor_resultado"] = min(estatisticas["melhor_resultado"], tentativas)
+                
                 return True
             
             elif numero < numero_secreto:
@@ -74,6 +92,10 @@ def jogar():
     print(f"📍 Seu histórico de tentativas: {historico}")
     print(f"❌ Tentativas usadas: {tentativas}/{max_tentativas}")
     
+    # Atualizar estatísticas
+    estatisticas["jogos_totais"] += 1
+    estatisticas["tentativas_totais"] += tentativas
+    
     return False
 
 def menu_principal():
@@ -91,10 +113,34 @@ def menu_principal():
         if resposta == 's':
             continue
         elif resposta == 'n':
+            mostrar_estatisticas()
             print("\n👋 Obrigado por jogar! Até logo!\n")
             break
         else:
             print("⚠️ Resposta inválida! Digite 's' ou 'n'.")
+
+def mostrar_estatisticas():
+    """Exibe as estatísticas gerais do jogador"""
+    global estatisticas
+    
+    if estatisticas["jogos_totais"] == 0:
+        print("\nNenhum jogo foi jogado ainda.")
+        return
+    
+    print("\n" + "=" * 60)
+    print(" " * 18 + "📊 SUAS ESTATÍSTICAS 📊")
+    print("=" * 60)
+    print(f"🎮 Total de jogos: {estatisticas['jogos_totais']}")
+    print(f"🏆 Jogos ganhos: {estatisticas['jogos_ganhos']}")
+    taxa_vitoria = (estatisticas["jogos_ganhos"] / estatisticas["jogos_totais"]) * 100
+    print(f"📈 Taxa de vitória: {taxa_vitoria:.1f}%")
+    
+    if estatisticas["jogos_ganhos"] > 0:
+        media_tentativas = estatisticas["tentativas_totais"] / estatisticas["jogos_ganhos"]
+        print(f"⭐ Melhor resultado: {estatisticas['melhor_resultado']} tentativas")
+        print(f"📊 Média de tentativas (vitórias): {media_tentativas:.1f}")
+    
+    print("=" * 60)
 
 # Executar o jogo
 if __name__ == "__main__":
