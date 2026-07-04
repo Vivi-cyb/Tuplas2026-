@@ -27,3 +27,21 @@ Arquivo: `ex2.py`
 
 ---
 *Última atualização: 03/07/2026*
+
+## Estrutura do Repositório
+
+Agora os exercícios estão organizados em pastas:
+
+- `exercicio1/` - contém `ex1.py` e arquivos relacionados
+- `exercicio2/` - contém `ex2.py` e arquivos relacionados
+- `docs/` - documentação e arquivos de status
+
+Para executar (`ex1`):
+```
+python exercicio1\\ex1.py
+```
+
+Para executar (`ex2`):
+```
+python exercicio2\\ex2.py
+```
